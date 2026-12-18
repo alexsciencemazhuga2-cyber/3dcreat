@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>26</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <AndroidApplication>true</AndroidApplication>
+    <ApplicationId>com.nova.engine</ApplicationId>
+    <AndroidUseLatestPlatformSdk>false</AndroidUseLatestPlatformSdk>
+    <PublishTrimmed>false</PublishTrimmed>
+    <RunAotCompilation>false</RunAotCompilation>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <RootNamespace>NovaEngine.Android</RootNamespace>
+    <AssemblyName>NovaEngine.Android</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NovaEngine.Core\NovaEngine.Core.csproj" />
+    <ProjectReference Include="..\NovaEngine.Input\NovaEngine.Input.csproj" />
+    <ProjectReference Include="..\NovaEngine.SampleGame\NovaEngine.SampleGame.csproj" />
+  </ItemGroup>
+</Project>

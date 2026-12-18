@@ -1,0 +1,13 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Version>0.1.0</Version>
+    <Authors>NovaEngine contributors</Authors>
+    <Company>NovaEngine</Company>
+    <Product>NovaEngine</Product>
+    <Description>NovaEngine game engine foundation</Description>
+  </PropertyGroup>
+</Project>
