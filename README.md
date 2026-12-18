@@ -10,8 +10,8 @@ NovaEngine — foundation репозитория игрового движка �
 - `NovaEngine.Input`: touch input, виртуальные кнопки и джойстик, tap/swipe/pinch жесты и rebinding.
 - `NovaEngine.AI`: grid `NavMesh`, A* `NavMeshQuery`, behavior trees с blackboard и `StateMachine<TState>`.
 - `NovaEngine.Render`: абстракции графического устройства, buffer, texture, shader, pipeline, command buffer и swapchain.
-- `NovaEngine.SampleGame`: ECS-сцена с компонентом `Transform`, system вращения куба и runtime `Application`.
-- `NovaEngine.Android`: .NET Android проект для API 26+, `MainActivity` и game view с игровым циклом.
+- `NovaEngine.SampleGame`: ECS-сцена с компонентом `Transform`, system вращения куба, runtime `Application` и steering от виртуального джойстика.
+- `NovaEngine.Android`: .NET Android проект для API 26+, package `com.nova.engine`, `MainActivity` и game view с игровым циклом и touch steering. Для prototype trimming/AOT отключены.
 - `NovaEngine.Native`: C++20 math library с CMake и smoke-тестом.
 - `shaders`: GLSL 450 vertex/fragment шейдеры для PBR и спрайтов.
 

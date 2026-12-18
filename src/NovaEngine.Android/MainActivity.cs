@@ -1,9 +1,10 @@
 using Android.App;
+using Android.Content.PM;
 using Android.OS;
 
 namespace NovaEngine.Android;
 
-[Activity(Label = "NovaEngine", MainLauncher = true, LaunchMode = LaunchMode.SingleTask, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden)]
+[Activity(Name = "com.nova.engine.MainActivity", Label = "NovaEngine", MainLauncher = true, LaunchMode = LaunchMode.SingleTask, ConfigurationChanges = ConfigChanges.Orientation | ConfigChanges.ScreenSize | ConfigChanges.KeyboardHidden)]
 public sealed class MainActivity : Activity
 {
     private GameSurfaceView? _gameView;

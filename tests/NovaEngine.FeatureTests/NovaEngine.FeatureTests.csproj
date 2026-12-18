@@ -11,5 +11,6 @@
     <ProjectReference Include="..\..\src\NovaEngine.Assets\NovaEngine.Assets.csproj" />
     <ProjectReference Include="..\..\src\NovaEngine.Input\NovaEngine.Input.csproj" />
     <ProjectReference Include="..\..\src\NovaEngine.AI\NovaEngine.AI.csproj" />
+    <ProjectReference Include="..\..\src\NovaEngine.SampleGame\NovaEngine.SampleGame.csproj" />
   </ItemGroup>
 </Project>

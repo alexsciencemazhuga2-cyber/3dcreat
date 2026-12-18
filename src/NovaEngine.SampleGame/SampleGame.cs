@@ -20,6 +20,7 @@ public sealed class SampleGame
     }
 
     public float RotationDegrees => _world.GetComponent<Transform>(_cube).RotationY;
+    public float Steering { get; private set; }
     public int Width { get; private set; } = 1;
     public int Height { get; private set; } = 1;
 
@@ -37,5 +38,11 @@ public sealed class SampleGame
         Height = height;
     }
 
-    public void Update(float elapsedSeconds) => _application.RunFrame(elapsedSeconds);
+    public void SetSteering(float steering) => Steering = System.Math.Clamp(steering, -1f, 1f);
+
+    public void Update(float elapsedSeconds)
+    {
+        _rotationSystem.DegreesPerSecond = 45f + Steering * 90f;
+        _application.RunFrame(elapsedSeconds);
+    }
 }

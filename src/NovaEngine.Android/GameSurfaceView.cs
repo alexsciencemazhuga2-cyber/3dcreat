@@ -2,16 +2,21 @@ using System.Diagnostics;
 using Android.Content;
 using Android.Graphics;
 using Android.Views;
+using NovaEngine.Core.Math;
+using NovaEngine.Input;
 using Game = NovaEngine.SampleGame.SampleGame;
+using AndroidColor = Android.Graphics.Color;
 
 namespace NovaEngine.Android;
 
 public sealed class GameSurfaceView : View
 {
     private readonly Game _game = new();
-    private readonly Paint _paint = new() { AntiAlias = true, Color = new Color(80, 200, 255) };
+    private readonly Paint _paint = new() { AntiAlias = true, Color = new AndroidColor(80, 200, 255) };
     private readonly Stopwatch _stopwatch = new();
+    private VirtualJoystick _joystick = new(Vector2.Zero, 1f);
     private Thread? _thread;
+    private int _activeTouchId = -1;
     private volatile bool _running;
 
     public GameSurfaceView(Context context) : base(context)
@@ -52,6 +57,42 @@ public sealed class GameSurfaceView : View
         }
     }
 
+    public override bool OnTouchEvent(MotionEvent? e)
+    {
+        if (e is null)
+        {
+            return false;
+        }
+        switch (e.ActionMasked)
+        {
+            case MotionEventActions.Down:
+                _activeTouchId = e.GetPointerId(0);
+                _joystick = new VirtualJoystick(new Vector2(e.GetX(0), e.GetY(0)), 100f);
+                _joystick.BeginTouch(_activeTouchId, new Vector2(e.GetX(0), e.GetY(0)));
+                break;
+            case MotionEventActions.Move:
+                for (int index = 0; index < e.PointerCount; index++)
+                {
+                    if (e.GetPointerId(index) == _activeTouchId)
+                    {
+                        _joystick.MoveTouch(_activeTouchId, new Vector2(e.GetX(index), e.GetY(index)));
+                        break;
+                    }
+                }
+                break;
+            case MotionEventActions.Up:
+            case MotionEventActions.Cancel:
+                if (_activeTouchId >= 0)
+                {
+                    _joystick.EndTouch(_activeTouchId);
+                    _activeTouchId = -1;
+                }
+                break;
+        }
+        _game.SetSteering(_joystick.Direction.X);
+        return true;
+    }
+
     protected override void OnSizeChanged(int width, int height, int oldWidth, int oldHeight)
     {
         base.OnSizeChanged(width, height, oldWidth, oldHeight);
@@ -61,14 +102,10 @@ public sealed class GameSurfaceView : View
         }
     }
 
-    protected override void OnDraw(Canvas? canvas)
+    protected override void OnDraw(Canvas canvas)
     {
         base.OnDraw(canvas);
-        if (canvas is null)
-        {
-            return;
-        }
-        canvas.DrawColor(new Color(18, 18, 24));
+        canvas.DrawColor(new AndroidColor(18, 18, 24));
         float size = MathF.Min(Width, Height) * 0.35f;
         canvas.Save();
         canvas.Translate(Width * 0.5f, Height * 0.5f);

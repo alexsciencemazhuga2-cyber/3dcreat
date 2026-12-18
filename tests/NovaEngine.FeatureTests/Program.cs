@@ -8,6 +8,7 @@ using NovaEngine.Core.Math;
 using NovaEngine.Core.Time;
 using NovaEngine.Input;
 using NovaEngine.Runtime;
+using Game = NovaEngine.SampleGame.SampleGame;
 
 namespace NovaEngine.FeatureTests;
 
@@ -19,8 +20,21 @@ internal static class Program
         TestAssets();
         TestInput();
         TestAI();
+        TestSampleGame();
         Console.WriteLine("NovaEngine feature tests passed.");
         return 0;
+    }
+
+    private static void TestSampleGame()
+    {
+        Game game = new();
+        game.Update(1f);
+        float initialRotation = game.RotationDegrees;
+        game.SetSteering(1f);
+        game.Update(1f);
+        Assert(game.RotationDegrees != initialRotation, "SampleGame must respond to steering.");
+        game.SetSteering(2f);
+        Near(game.Steering, 1f);
     }
 
     private static void TestRuntime()
