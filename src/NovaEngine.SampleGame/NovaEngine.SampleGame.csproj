@@ -6,5 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\NovaEngine.Core\NovaEngine.Core.csproj" />
+    <ProjectReference Include="..\NovaEngine.Runtime\NovaEngine.Runtime.csproj" />
   </ItemGroup>
 </Project>

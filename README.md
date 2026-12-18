@@ -1,12 +1,16 @@
 # NovaEngine
 
-NovaEngine — foundation репозитория игрового движка на C# .NET 8 и C++20. Текущий этап содержит math/ECS-ядро, RHI-контракты, Android-shell с вращающимся кубом, native math-модуль и GLSL шейдеры.
+NovaEngine — foundation репозитория игрового движка на C# .NET 8 и C++20. Текущий этап содержит math/ECS-ядро, runtime, assets, input, AI, RHI-контракты, Android-shell с вращающимся кубом, native math-модуль и GLSL шейдеры.
 
 ## Возможности этапа
 
 - `NovaEngine.Core`: векторы, матрицы, кватернионы, цвета, bounds, ECS с версиями сущностей и swap-remove, запросы, systems, job scheduler, object pool, fixed timestep, event bus и логирование.
+- `NovaEngine.Runtime`: `Application`, `GameLoop`, fixed/variable `UpdatePipeline`, `SceneManager` и `AppConfig`.
+- `NovaEngine.Assets`: `AssetManager`, `AssetHandle`, PNG/glTF/shader/audio/font импортеры и JSON `SceneSerializer`.
+- `NovaEngine.Input`: touch input, виртуальные кнопки и джойстик, tap/swipe/pinch жесты и rebinding.
+- `NovaEngine.AI`: grid `NavMesh`, A* `NavMeshQuery`, behavior trees с blackboard и `StateMachine<TState>`.
 - `NovaEngine.Render`: абстракции графического устройства, buffer, texture, shader, pipeline, command buffer и swapchain.
-- `NovaEngine.SampleGame`: ECS-сцена с компонентом `Transform` и system вращения куба.
+- `NovaEngine.SampleGame`: ECS-сцена с компонентом `Transform`, system вращения куба и runtime `Application`.
 - `NovaEngine.Android`: .NET Android проект для API 26+, `MainActivity` и game view с игровым циклом.
 - `NovaEngine.Native`: C++20 math library с CMake и smoke-тестом.
 - `shaders`: GLSL 450 vertex/fragment шейдеры для PBR и спрайтов.
@@ -27,10 +31,11 @@ NovaEngine — foundation репозитория игрового движка �
 dotnet workload install android && dotnet build NovaEngine.sln -c Release
 ```
 
-Запустить C# smoke-тесты:
+Запустить C# smoke-тесты ядра и feature-тесты новых модулей:
 
 ```bash
 dotnet run --project tests/NovaEngine.Core.SmokeTests/NovaEngine.Core.SmokeTests.csproj -c Release
+dotnet run --project tests/NovaEngine.FeatureTests/NovaEngine.FeatureTests.csproj -c Release
 ```
 
 Собрать и проверить native-модуль:
@@ -62,6 +67,10 @@ Directory.Build.props
 global.json
 src/
   NovaEngine.Core/
+  NovaEngine.Runtime/
+  NovaEngine.Assets/
+  NovaEngine.Input/
+  NovaEngine.AI/
   NovaEngine.Render/
   NovaEngine.SampleGame/
   NovaEngine.Android/
@@ -70,6 +79,7 @@ native/
 shaders/
 tests/
   NovaEngine.Core.SmokeTests/
+  NovaEngine.FeatureTests/
 ```
 
-Vulkan и OpenGL ES backend-ы, render graph, физика, аудио, навигация, сеть и редактор вынесены в следующие этапы.
+Vulkan и OpenGL ES backend-ы, render graph, физика, аудио, сеть и редактор вынесены в следующие этапы.

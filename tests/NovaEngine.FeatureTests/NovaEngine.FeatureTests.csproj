@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>NovaEngine.FeatureTests</RootNamespace>
+    <AssemblyName>NovaEngine.FeatureTests</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\NovaEngine.Core\NovaEngine.Core.csproj" />
+    <ProjectReference Include="..\..\src\NovaEngine.Runtime\NovaEngine.Runtime.csproj" />
+    <ProjectReference Include="..\..\src\NovaEngine.Assets\NovaEngine.Assets.csproj" />
+    <ProjectReference Include="..\..\src\NovaEngine.Input\NovaEngine.Input.csproj" />
+    <ProjectReference Include="..\..\src\NovaEngine.AI\NovaEngine.AI.csproj" />
+  </ItemGroup>
+</Project>
